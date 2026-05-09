@@ -1,0 +1,8 @@
+{
+  "name": "PetChain AI",
+  "description": "AI-powered pet health platform with blockchain tracking, veterinary chat, and behavioral insights.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

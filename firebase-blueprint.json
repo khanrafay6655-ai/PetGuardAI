@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Pet": {
+      "title": "Pet",
+      "description": "Information about a registered pet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "species": { "type": "string" },
+        "breed": { "type": "string" },
+        "age": { "type": "number" },
+        "weight": { "type": "number" },
+        "gender": { "type": "string" },
+        "color": { "type": "string" },
+        "health": { "type": "string", "enum": ["Healthy", "Sick", "Recovering", "Critical", "Check Due"] },
+        "diet": { "type": "string" },
+        "environment": { "type": "string" },
+        "activity": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "vaccinated": { "type": "boolean" },
+        "travelTime": { "type": "number" },
+        "microchip": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "species", "ownerId"]
+    },
+    "Shipment": {
+      "title": "Shipment",
+      "description": "A pet shipment tracking record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "petId": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "type": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "In Transit", "Arrived", "Delayed"] },
+        "blockchainHash": { "type": "string" },
+        "notes": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["petId", "from", "to", "ownerId"]
+    },
+    "LogisticsNode": {
+      "title": "Logistics Node",
+      "description": "An individual tracking point in a shipment journey.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "shipmentId": { "type": "string" },
+        "location": { "type": "string" },
+        "time": { "type": "string", "format": "date-time" },
+        "status": { "type": "string" },
+        "conditionScore": { "type": "number" },
+        "temperature": { "type": "number" },
+        "stressLevel": { "type": "number" },
+        "data": { "type": "object" },
+        "blockchainHash": { "type": "string" }
+      },
+      "required": ["shipmentId", "location", "time"]
+    }
+  },
+  "firestore": {
+    "users/{userId}/pets": {
+      "schema": "Pet",
+      "description": "Pets belonging to a user."
+    },
+    "users/{userId}/shipments": {
+      "schema": "Shipment",
+      "description": "Shipments managed by a user."
+    },
+    "shipments/{shipmentId}/nodes": {
+      "schema": "LogisticsNode",
+      "description": "Tracking nodes for a specific shipment."
+    }
+  }
+}
